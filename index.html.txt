@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORSEN | VIP Global Experiences</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= المتغيرات والألوان ================= */
+        :root {
+            --bg-color: #0a0a0f;
+            --gold: #C5A880;
+            --text-light: #fafafa;
+            --text-muted: #888888;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        /* ================= الأساسيات ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            /* منع تحديد النصوص عشان الحماية */
+            user-select: none; 
+            -webkit-user-select: none;
+        }
+        h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 600; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* ================= 1. الهيدر والقايمة المخفية (الخفة فخامة) ================= */
+        header.top-nav {
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 30px 5%; background: linear-gradient(rgba(10,10,15,0.9), transparent);
+        }
+        .logo { font-family: var(--font-serif); font-size: 28px; color: var(--gold); letter-spacing: 4px; }
+        .menu-btn { cursor: pointer; display: flex; flex-direction: column; gap: 6px; z-index: 1001; }
+        .menu-btn span { display: block; width: 30px; height: 2px; background-color: var(--gold); transition: 0.3s; }
+        
+        /* القايمة البوب أب (Pop-up Menu) */
+        .overlay-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background-color: rgba(10, 10, 15, 0.98);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden; transition: 0.5s; z-index: 999;
+        }
+        .overlay-menu.active { opacity: 1; visibility: visible; }
+        .overlay-menu a {
+            font-family: var(--font-serif); font-size: 32px; color: var(--text-light);
+            margin: 15px 0; transition: 0.3s;
+        }
+        .overlay-menu a:hover { color: var(--gold); letter-spacing: 2px; }
+
+        /* ================= 2. الواجهة السينمائية (Hero) ================= */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: relative;
+            /* صورة الواجهة (غير اللينك ده بصورتك السينمائية) */
+            background: linear-gradient(rgba(10, 10, 15, 0.5), rgba(10, 10, 15, 0.9)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070&auto=format&fit=crop') center/cover;
+            animation: fadeInHero 4s ease-in-out;
+        }
+        @keyframes fadeInHero { from { opacity: 0; } to { opacity: 1; } }
+        .hero h1 { font-size: 4rem; color: var(--gold); margin-bottom: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .btn-gold {
+            padding: 15px 40px; background-color: var(--gold); color: #000; font-family: var(--font-sans);
+            font-size: 14px; letter-spacing: 2px; font-weight: 600; cursor: pointer; transition: 0.3s; border: none;
+        }
+        .btn-gold:hover { background-color: #fff; transform: translateY(-3px); }
+
+        /* ================= مسافات السكاشن العامة ================= */
+        section { padding: 100px 5%; max-width: 1400px; margin: auto; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--gold); margin-bottom: 60px; }
+
+        /* ================= 3. البرامج المختصة (نظام الزجزاج) ================= */
+        .zigzag-row {
+            display: flex; align-items: center; gap: 50px; margin-bottom: 80px;
+        }
+        .zigzag-row:nth-child(even) { flex-direction: row-reverse; }
+        .zigzag-img { flex: 1; height: 400px; background-size: cover; background-position: center; border-radius: 5px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .zigzag-text { flex: 1; }
+        .zigzag-text h3 { font-size: 2rem; color: var(--gold); margin-bottom: 15px; }
+        .zigzag-text p { line-height: 1.8; color: var(--text-muted); }
+
+        /* ================= 4. المغامرات والأدرينالين (Adventures) ================= */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .adv-card {
+            height: 350px; position: relative; background-size: cover; background-position: center;
+            display: flex; align-items: flex-end; padding: 20px; transition: 0.4s; overflow: hidden;
+        }
+        .adv-card::before {
+            content: ""; position: absolute; top:0; left:0; width:100%; height:100%;
+            background: linear-gradient(transparent, rgba(10,10,15,0.9));
+        }
+        .adv-card h3 { position: relative; z-index: 1; color: var(--gold); font-size: 1.5rem; }
+        .adv-card:hover { transform: scale(1.02); }
+
+        /* ================= 5. شبكة الشركاء (16 مربع - 4x4) ================= */
+        .partners-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+        }
+        .partner-box {
+            background: rgba(255,255,255,0.03); padding: 30px 10px; text-align: center;
+            border: 1px solid rgba(197, 168, 128, 0.1); transition: 0.3s;
+        }
+        .partner-box:hover { border-color: var(--gold); transform: translateY(-5px); background: rgba(197, 168, 128, 0.05); }
+        .partner-img { width: 60px; height: 60px; object-fit: contain; margin-bottom: 15px; filter: grayscale(100%) brightness(200%); }
+        .partner-box:hover .partner-img { filter: grayscale(0%); }
+        .partner-name { font-size: 14px; letter-spacing: 1px; color: var(--text-light); }
+
+        /* ================= 6. الكتالوج (الـ Flipbook) ================= */
+        .catalog-container {
+            display: flex; flex-direction: column; align-items: center; padding: 50px 0;
+        }
+        /* تصميم الكتاب */
+        .book-wrapper {
+            perspective: 1500px; width: 600px; height: 400px; display: flex; position: relative; cursor: pointer;
+        }
+        .page {
+            width: 50%; height: 100%; position: absolute; top: 0; background-color: #1a1a24;
+            background-size: cover; background-position: center; border: 1px solid #333;
+            transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d;
+        }
+        /* الصفحة اليمين (RTL) */
+        .page-right { right: 0; transform-origin: left center; z-index: 2; }
+        /* الصفحة الشمال */
+        .page-left { left: 0; transform-origin: right center; transform: rotateY(180deg); z-index: 1; }
+        
+        /* حركة التقليب */
+        .book-wrapper.flipped .page-right { transform: rotateY(-180deg); z-index: 1; }
+        .book-wrapper.flipped .page-left { transform: rotateY(0deg); z-index: 2; }
+
+        .catalog-hint { margin-top: 30px; font-size: 12px; color: #555; font-style: italic; }
+
+        /* Responsive */
+        @media(max-width: 900px) {
+            .zigzag-row, .zigzag-row:nth-child(even) { flex-direction: column; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .partners-grid { grid-template-columns: repeat(2, 1fr); }
+            .book-wrapper { width: 100%; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="pageFlipSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+
+    <header class="top-nav">
+        <div class="logo">NORSEN</div>
+        <div class="menu-btn" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </header>
+
+    <div class="overlay-menu" id="overlayMenu">
+        <a href="#programs" onclick="toggleMenu()">Specialized Programs</a>
+        <a href="#adventures" onclick="toggleMenu()">Adventures & Thrills</a>
+        <a href="#partners" onclick="toggleMenu()">Trusted Network</a>
+        <a href="#catalog" onclick="toggleMenu()">Our Catalog</a>
+    </div>
+
+    <section class="hero">
+        <h1>Structured Global Experiences</h1>
+        <p style="margin-bottom: 30px; letter-spacing: 1px; color: #ccc;">Exclusive journeys crafted for discerning leaders and families.</p>
+        <button class="btn-gold" onclick="document.getElementById('programs').scrollIntoView({behavior: 'smooth'})">DISCOVER</button>
+    </section>
+
+    <section id="programs">
+        <h2 class="section-title">Specialized Programs</h2>
+        
+        <div class="zigzag-row">
+            <div class="zigzag-img" style="background-image: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1000&auto=format&fit=crop');"></div>
+            <div class="zigzag-text">
+                <h3>International Sports</h3>
+                <p>Elite training programs with world-class coaches and global facilities designed to elevate performance.</p>
+            </div>
+        </div>
+
+        <div class="zigzag-row">
+            <div class="zigzag-img" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000&auto=format&fit=crop');"></div>
+            <div class="zigzag-text">
+                <h3>Corporate & Team</h3>
+                <p>Executive retreats and high-level team building sessions held at exceptional international venues.</p>
+            </div>
+        </div>
+        
+        <div class="zigzag-row">
+            <div class="zigzag-img" style="background-image: url('https://images.unsplash.com/photo-1544717302-de2939b7ef71?q=80&w=1000&auto=format&fit=crop');"></div>
+            <div class="zigzag-text">
+                <h3>Family & Private Travel</h3>
+                <p>Bespoke family experiences and absolute privacy crafted meticulously around your personal vision.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="adventures">
+        <h2 class="section-title">Adventures & Thrills</h2>
+        <div class="grid-3">
+            <div class="adv-card" style="background-image: url('https://images.unsplash.com/photo-1520208422220-d12a3c588e6c?q=80&w=800&auto=format&fit=crop');">
+                <h3>VIP Skydiving</h3>
+            </div>
+            <div class="adv-card" style="background-image: url('https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?q=80&w=800&auto=format&fit=crop');">
+                <h3>Elite Paragliding</h3>
+            </div>
+            <div class="adv-card" style="background-image: url('https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?q=80&w=800&auto=format&fit=crop');">
+                <h3>Luxury Camping</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="partners">
+        <h2 class="section-title">Trusted Network</h2>
+        <div class="partners-grid">
+            <div class="partner-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/723/723955.png" alt="Turkish Airlines" class="partner-img">
+                <div class="partner-name">Turkish Airlines</div>
+            </div>
+            <div class="partner-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/3009/3009485.png" alt="Four Seasons" class="partner-img">
+                <div class="partner-name">Four Seasons</div>
+            </div>
+            <div class="partner-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/1465/1465431.png" alt="Hilton" class="partner-img">
+                <div class="partner-name">Hilton</div>
+            </div>
+            <div class="partner-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/2933/2933906.png" alt="Marriott" class="partner-img">
+                <div class="partner-name">Marriott</div>
+            </div>
+            
+            <div class="partner-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/1008/1008003.png" alt="Pegasus" class="partner-img">
+                <div class="partner-name">Pegasus Airlines</div>
+            </div>
+             <div class="partner-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/2809/2809841.png" alt="Louvre" class="partner-img">
+                <div class="partner-name">Musée du Louvre</div>
+            </div>
+            <div class="partner-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/3200/3200068.png" alt="Emaar" class="partner-img">
+                <div class="partner-name">Emaar Akvaryum</div>
+            </div>
+            <div class="partner-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/820/820082.png" alt="Metro" class="partner-img">
+                <div class="partner-name">Metro Turizm</div>
+            </div>
+            
+            </div>
+    </section>
+
+    <section id="catalog" class="catalog-container">
+        <h2 class="section-title">2024 Collection</h2>
+        
+        <div class="book-wrapper" onclick="flipBook()">
+            <div class="page page-left" style="background-image: url('https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=800&auto=format&fit=crop');"></div>
+            <div class="page page-right" style="background-image: url('https://images.unsplash.com/photo-1621084556062-c2d810239b9c?q=80&w=800&auto=format&fit=crop');">
+                <div style="width:100%; height:100%; display:flex; justify-content:center; align-items:center; background:rgba(0,0,0,0.6);">
+                    <h3 style="color:#C5A880; font-size:24px;">NORSEN CATALOG<br><span style="font-size:14px; color:#fff;">Click to open</span></h3>
+                </div>
+            </div>
+        </div>
+        
+        <div class="catalog-hint">Secured by NORSEN Advanced Protocols</div>
+    </section>
+
+
+    <script>
+        // 1. القايمة المخفية
+        function toggleMenu() {
+            document.getElementById('overlayMenu').classList.toggle('active');
+        }
+
+        // 2. الكتالوج وصوت التقليب
+        function flipBook() {
+            const book = document.querySelector('.book-wrapper');
+            const sound = document.getElementById('pageFlipSound');
+            
+            // تشغيل الصوت
+            sound.currentTime = 0;
+            sound.play();
+            
+            // قلب الصفحة
+            book.classList.toggle('flipped');
+        }
+
+        // 3. درع الحماية الأقوى (منع كليك يمين، منع نسخ، منع فتح F12)
+        document.addEventListener('contextmenu', event => event.preventDefault()); // منع الكليك يمين
+        
+        document.onkeydown = function(e) {
+            // منع F12 و Ctrl+Shift+I و Ctrl+U
+            if(event.keyCode == 123) { return false; }
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) { return false; }
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) { return false; }
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) { return false; }
+            if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) { return false; }
+        }
+    </script>
+</body>
+</html>
